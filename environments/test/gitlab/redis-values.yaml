@@ -1,0 +1,26 @@
+global:
+  imageRegistry: docker.m.daocloud.io
+  security:
+    allowInsecureImages: true
+
+image:
+  repository: bitnamilegacy/redis
+
+architecture: standalone
+
+auth:
+  existingSecret: gitlab-redis
+  existingSecretPasswordKey: redis-password
+
+master:
+  persistence:
+    size: 20Gi
+  configuration: |-
+    maxmemory-policy noeviction
+  resources:
+    requests:
+      cpu: 250m
+      memory: 512Mi
+    limits:
+      cpu: "1"
+      memory: 2Gi

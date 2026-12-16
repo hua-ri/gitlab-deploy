@@ -1,0 +1,48 @@
+helmDefaults:
+  kubeContext: pops-dev
+  createNamespace: false
+  wait: true
+  waitForJobs: true
+  timeout: 900
+
+releases:
+  - name: gitlab-postgresql
+    namespace: gitlab
+    chart: ./vendor/gitlab/postgresql-17.1.2.tgz
+    version: 17.1.2
+    labels:
+      component: gitlab-backend
+    values:
+      - environments/test/gitlab/postgresql-values.yaml
+
+  - name: gitlab-redis
+    namespace: gitlab
+    chart: ./vendor/gitlab/redis-19.6.4.tgz
+    version: 19.6.4
+    labels:
+      component: gitlab-backend
+    values:
+      - environments/test/gitlab/redis-values.yaml
+
+  - name: gitlab-minio
+    namespace: gitlab
+    chart: ./vendor/gitlab/minio-17.0.21.tgz
+    version: 17.0.21
+    labels:
+      component: gitlab-backend
+    values:
+      - environments/test/gitlab/minio-values.yaml
+
+  - name: gitlab
+    namespace: gitlab
+    chart: ./vendor/gitlab/gitlab-10.6.5.tgz
+    version: 10.6.5
+    timeout: 1800
+    needs:
+      - gitlab-postgresql
+      - gitlab-redis
+      - gitlab-minio
+    labels:
+      component: gitlab
+    values:
+      - environments/test/gitlab/gitlab-values.yaml

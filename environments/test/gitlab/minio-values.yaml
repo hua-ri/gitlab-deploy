@@ -1,0 +1,40 @@
+global:
+  imageRegistry: docker.m.daocloud.io
+  security:
+    allowInsecureImages: true
+
+image:
+  repository: bitnamilegacy/minio
+
+clientImage:
+  repository: bitnamilegacy/minio-client
+
+auth:
+  existingSecret: gitlab-minio
+  rootUserSecretKey: root-user
+  rootPasswordSecretKey: root-password
+
+defaultBuckets: "git-lfs gitlab-artifacts gitlab-uploads gitlab-packages"
+
+mode: standalone
+
+service:
+  type: ClusterIP
+
+console:
+  image:
+    repository: bitnamilegacy/minio-object-browser
+  service:
+    type: ClusterIP
+
+persistence:
+  enabled: true
+  size: 50Gi
+
+resources:
+  requests:
+    cpu: 250m
+    memory: 512Mi
+  limits:
+    cpu: "1"
+    memory: 2Gi

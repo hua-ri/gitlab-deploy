@@ -1,0 +1,24 @@
+global:
+  imageRegistry: docker.m.daocloud.io
+  security:
+    allowInsecureImages: true
+
+image:
+  repository: bitnamilegacy/postgresql
+
+auth:
+  database: gitlab
+  existingSecret: gitlab-postgresql
+  secretKeys:
+    adminPasswordKey: postgres-password
+
+primary:
+  persistence:
+    size: 20Gi
+  resources:
+    requests:
+      cpu: 500m
+      memory: 1Gi
+    limits:
+      cpu: "2"
+      memory: 4Gi

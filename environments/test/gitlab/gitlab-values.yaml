@@ -1,0 +1,58 @@
+global:
+  hosts:
+    domain: pops-dev.diezhi.net
+    gitlab:
+      name: gitlab.pops-dev.diezhi.net
+      https: true
+  gatewayApi:
+    enabled: false
+    installEnvoy: false
+  ingress:
+    enabled: true
+    class: nginx
+    provider: nginx
+    configureCertmanager: false
+    annotations:
+      kubernetes.io/ingress.class: nginx
+    tls:
+      enabled: true
+      secretName: gitlab-tls
+  initialRootPassword:
+    secret: gitlab-root-password
+    key: password
+  time_zone: Asia/Shanghai
+  psql:
+    host: gitlab-postgresql
+    database: gitlab
+    username: postgres
+    password:
+      secret: gitlab-postgresql
+      key: postgres-password
+  redis:
+    host: gitlab-redis-master
+    auth:
+      enabled: true
+      secret: gitlab-redis
+      key: redis-password
+  appConfig:
+    enableUsagePing: false
+    object_store:
+      enabled: true
+      connection:
+        secret: gitlab-object-storage
+        key: connection
+
+installCertmanager: false
+prometheus:
+  install: false
+gitlab-runner:
+  install: false
+registry:
+  enabled: false
+nginx-ingress:
+  enabled: false
+
+gitlab:
+  gitlab-shell:
+    service:
+      type: ClusterIP
